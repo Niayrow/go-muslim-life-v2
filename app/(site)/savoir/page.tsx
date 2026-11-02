@@ -7,18 +7,20 @@ import {
   Compass,
   Crown,
   Droplets,
+  Flower2,
   Footprints,
   Moon,
   type LucideIcon,
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { SOEURS_CHAPTERS } from "@/lib/savoir/soeurs-chapters";
 import { pageSeo } from "@/lib/seo";
 
 export const metadata: Metadata = pageSeo({
   title: "Savoir",
   description:
-    "Modules pour pratiquer (purification, prière, comportement, jeûne, zakat) et histoires des Prophètes, chapitre par chapitre.",
+    "Modules pour pratiquer (purification, prière, comportement, jeûne, zakat), Espace Sœurs et histoires des Prophètes, chapitre par chapitre.",
   path: "/savoir",
 });
 
@@ -192,6 +194,66 @@ export default function SavoirPage() {
             );
           })}
         </ul>
+      </section>
+
+      {/* ——— ESPACE SŒURS ——— */}
+      <section className="relative">
+        <Link
+          href="/savoir/soeurs"
+          className={cn(
+            "group relative block overflow-hidden rounded-[2rem] border border-brand-warm/25 bg-gradient-to-br from-brand-warm/[0.09] via-brand-panel/70 to-brand-night-soft/90 p-6 md:p-10",
+            "transition-colors hover:border-brand-warm/45"
+          )}
+        >
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -top-20 -left-16 h-56 w-56 rounded-full bg-brand-warm/15 blur-3xl"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-10 -bottom-24 h-56 w-56 rounded-full bg-brand-gold-400/10 blur-3xl"
+          />
+          <Flower2
+            aria-hidden
+            strokeWidth={1}
+            className="pointer-events-none absolute top-6 right-6 size-28 text-brand-warm/10 transition-transform duration-700 group-hover:rotate-12 md:size-40"
+          />
+
+          <div className="relative space-y-6">
+            <span className="inline-flex items-center gap-2 rounded-full border border-brand-warm/30 bg-brand-warm/10 px-3 py-1 text-[10px] font-bold tracking-[0.18em] text-brand-warm uppercase">
+              <Flower2 className="size-3.5" />
+              Pour les sœurs
+            </span>
+            <div className="max-w-xl space-y-3">
+              <h2 className="font-serif text-3xl tracking-tight text-brand-pearl md:text-5xl">
+                Espace Sœurs
+              </h2>
+              <p className="text-sm leading-relaxed text-brand-mist md:text-base">
+                La pudeur, le hijab et les droits que l&apos;Islam accorde à la
+                femme — savoir, mariage, mahr, héritage et la place de la mère.
+              </p>
+            </div>
+            <ul className="flex flex-wrap gap-2">
+              {SOEURS_CHAPTERS.slice(1).map((c) => (
+                <li
+                  key={c.id}
+                  className="rounded-full border border-brand-line/35 bg-brand-night-soft/60 px-3 py-1 text-xs font-medium text-brand-soft"
+                >
+                  {c.short}
+                </li>
+              ))}
+            </ul>
+            <div className="flex items-center justify-between gap-4 pt-1">
+              <span className="text-[10px] font-semibold tracking-wide text-brand-steel-400 uppercase">
+                {SOEURS_CHAPTERS.length} chapitres
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-warm/30 bg-brand-warm/10 px-4 py-2 text-sm font-semibold text-brand-warm transition-transform group-hover:translate-x-0.5">
+                Entrer
+                <ArrowRight className="size-4" />
+              </span>
+            </div>
+          </div>
+        </Link>
       </section>
 
       {/* ——— HISTOIRES ——— */}

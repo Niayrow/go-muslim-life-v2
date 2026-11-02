@@ -32,6 +32,8 @@ const MODULE_CELEBRATION_MESSAGES: Record<string, string> = {
     "« Qu'Allah accepte vos jeûnes, fortifie votre piété (Taqwâ), pardonne vos péchés et vous ouvre les portes du Paradis par la porte de Rayyân. »",
   "/savoir/zakat":
     "« Qu'Allah purifie vos biens, décuple vos récompenses, bénisse votre subsistance et fasse de cette aumône une protection ici-bas et dans l'au-delà. »",
+  "/savoir/soeurs":
+    "« Qu'Allah vous honore, embellisse votre foi et votre pudeur, vous accorde la science utile et vous compte parmi les femmes du Paradis. »",
 };
 
 const DEFAULT_CELEBRATION_MESSAGE =

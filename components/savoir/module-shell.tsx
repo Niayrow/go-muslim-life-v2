@@ -17,6 +17,7 @@ const DEFAULT_MODULE_TITLES: Record<string, string> = {
   "/savoir/comportement": "Le Comportement Musulman",
   "/savoir/jeune": "Le Jeûne & Ramadan",
   "/savoir/zakat": "La Zakat",
+  "/savoir/soeurs": "Espace Sœurs",
 };
 
 type ModuleShellProps = {

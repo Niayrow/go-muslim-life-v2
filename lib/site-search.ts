@@ -6,6 +6,7 @@ import {
   Coins,
   Crown,
   Droplets,
+  Flower2,
   Footprints,
   HandHeart,
   Headphones,
@@ -26,6 +27,7 @@ import { COMPORTEMENT_CHAPTERS } from "@/lib/savoir/comportement-chapters";
 import { JEUNE_CHAPTERS } from "@/lib/savoir/jeune-chapters";
 import { PRIERE_CHAPTERS } from "@/lib/savoir/priere-chapters";
 import { PURIFICATION_CHAPTERS } from "@/lib/savoir/purification-chapters";
+import { SOEURS_CHAPTERS } from "@/lib/savoir/soeurs-chapters";
 import { ZAKAT_CHAPTERS } from "@/lib/savoir/zakat-chapters";
 
 export type SearchCategory =
@@ -244,6 +246,15 @@ const MODULES: SearchEntry[] = [
     category: "module",
     keywords: "zakat aumône nisab calcul bénéficiaires pilier",
   },
+  {
+    id: "mod-soeurs",
+    title: "Espace Sœurs",
+    subtitle: "Pudeur, hijab & droits",
+    href: "/savoir/soeurs",
+    icon: Flower2,
+    category: "module",
+    keywords: "femme sœurs soeurs hijab voile pudeur haya mariage mahr héritage mère droits",
+  },
 ];
 
 const CHAPTERS: SearchEntry[] = [
@@ -291,6 +302,15 @@ const CHAPTERS: SearchEntry[] = [
     icon: Coins,
     category: "chapitre" as const,
     keywords: `zakat ${c.title} ${c.short} ${c.id} nisab`,
+  })),
+  ...SOEURS_CHAPTERS.map((c) => ({
+    id: `soeurs-${c.id}`,
+    title: c.title,
+    subtitle: `Espace Sœurs · ${c.short}`,
+    href: `/savoir/soeurs/${c.id}`,
+    icon: Flower2,
+    category: "chapitre" as const,
+    keywords: `femme sœurs soeurs ${c.title} ${c.short} ${c.id}`,
   })),
   ...MUHAMMAD_CHAPTERS.map((c) => ({
     id: `muhammad-${c.id}`,

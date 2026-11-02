@@ -5,6 +5,7 @@ import { COMPORTEMENT_CHAPTERS } from "@/lib/savoir/comportement-chapters";
 import { JEUNE_CHAPTERS } from "@/lib/savoir/jeune-chapters";
 import { PRIERE_CHAPTERS } from "@/lib/savoir/priere-chapters";
 import { PURIFICATION_CHAPTERS } from "@/lib/savoir/purification-chapters";
+import { SOEURS_CHAPTERS } from "@/lib/savoir/soeurs-chapters";
 import { ZAKAT_CHAPTERS } from "@/lib/savoir/zakat-chapters";
 
 export const SITE_NAME = "GoMuslimLife";
@@ -109,6 +110,7 @@ export function publicSitemapEntries(): SitemapEntry[] {
     { path: "/savoir/jeune", changeFrequency: "weekly", priority: 0.8 },
     { path: "/savoir/zakat", changeFrequency: "weekly", priority: 0.8 },
     { path: "/savoir/comportement", changeFrequency: "weekly", priority: 0.8 },
+    { path: "/savoir/soeurs", changeFrequency: "weekly", priority: 0.8 },
     { path: "/histoires", changeFrequency: "weekly", priority: 0.8 },
     { path: "/histoires/muhammad", changeFrequency: "weekly", priority: 0.85 },
     { path: "/invocations", changeFrequency: "weekly", priority: 0.85 },
@@ -143,6 +145,11 @@ export function publicSitemapEntries(): SitemapEntry[] {
     })),
     ...COMPORTEMENT_CHAPTERS.map((c) => ({
       path: `/savoir/comportement/${c.id}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+    ...SOEURS_CHAPTERS.map((c) => ({
+      path: `/savoir/soeurs/${c.id}`,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
@@ -220,6 +227,7 @@ Le contenu est pédagogique et ne remplace pas l'avis d'un savant compétent.
 - [Jeûne](${SITE_URL}/savoir/jeune): Ramadan, Tarawih, Laylatul Qadr
 - [Zakat](${SITE_URL}/savoir/zakat): Calcul, nisab, bénéficiaires
 - [Comportement](${SITE_URL}/savoir/comportement): Ihsan, colère, famille, langue
+- [Espace Sœurs](${SITE_URL}/savoir/soeurs): Pudeur, hijab, mariage, héritage, la mère
 - [Sîra de Muhammad ﷺ](${SITE_URL}/histoires/muhammad): 8 chapitres
 - [Adhkar](${SITE_URL}/invocations): Douas du matin, soir et quotidien
 - [Questions & Réponses](${SITE_URL}/questions): Réponses sourcées Coran & Sunna
@@ -258,6 +266,10 @@ export function llmsFullTxt(): string {
     ...COMPORTEMENT_CHAPTERS.map(
       (c) =>
         `- [${c.title}](${SITE_URL}/savoir/comportement/${c.id}): Comportement · ${c.short}`
+    ),
+    ...SOEURS_CHAPTERS.map(
+      (c) =>
+        `- [${c.title}](${SITE_URL}/savoir/soeurs/${c.id}): Espace Sœurs · ${c.short}`
     ),
     ...MUHAMMAD_CHAPTERS.map(
       (c) =>
