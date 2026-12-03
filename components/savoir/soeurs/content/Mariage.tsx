@@ -121,12 +121,15 @@ export function MariageContent() {
               title: "Deux témoins",
               description: "Le mariage se fait au grand jour, jamais en secret.",
             },
-            {
-              title: "Le mahr",
-              description: "Le don obligatoire du mari à l'épouse.",
-            },
-          ]}
+            ]}
         />
+        <StoryCallout variant="note" title="Et le mahr ?">
+          Le mahr est obligatoire, mais pour la majorité des savants ce
+          n&apos;est pas une condition de validité : si son montant n&apos;a
+          pas été fixé, le mariage reste valide et l&apos;épouse a droit à un
+          mahr équivalent à celui des femmes de sa condition (Al-Baqara,
+          2:236).
+        </StoryCallout>
         <StoryCallout variant="note" title="Le rôle du tuteur selon les écoles">
           Pour la majorité des savants (malikites, chafiites, hanbalites), la
           présence du walî est une condition de validité : « Pas de mariage
@@ -155,8 +158,8 @@ export function MariageContent() {
               description: "Il est versé à l'épouse, pas à sa famille. Ni le père ni le mari n'ont de droit dessus.",
             },
             {
-              title: "Vous en fixez le montant",
-              description: "Somme d'argent, bijou, bien, ou même un savoir : un homme épousa une femme contre l'enseignement de sourates du Coran (Al-Bukhârî).",
+              title: "Un montant fixé avec votre accord",
+              description: "Il se fixe d'un commun accord, et vous êtes libre de refuser une proposition. Somme d'argent, bijou, bien, ou même un savoir : un homme épousa une femme contre l'enseignement de sourates du Coran (Al-Bukhârî).",
             },
             {
               title: "La facilité est encouragée",
@@ -219,8 +222,13 @@ export function MariageContent() {
       <StoryScene scene={7} title="Vos droits d'épouse">
         <StoryCallout variant="quote" attribution="Sourate Al-Baqara, 2:228">
           « Elles ont des droits équivalents à leurs obligations, conformément
-          à la bienséance. »
+          à la bienséance. Mais les hommes ont une prédominance sur elles. »
         </StoryCallout>
+        <p>
+          Les savants expliquent cette prédominance (<em>daraja</em>) par la
+          responsabilité de diriger et d&apos;entretenir le foyer : une charge
+          avant d&apos;être un privilège.
+        </p>
         <StoryList
           items={[
             {
@@ -267,7 +275,8 @@ export function MariageContent() {
         </StoryCallout>
         <StoryCallout variant="warn" title="Une limite claire">
           L&apos;obéissance au mari se fait dans le convenable. « Pas
-          d&apos;obéissance à une créature dans la désobéissance au Créateur. »
+          d&apos;obéissance à une créature dans la désobéissance au Créateur » (rapporté
+          par Ahmad).
           Personne ne peut vous ordonner un péché, ni vous empêcher
           d&apos;accomplir une obligation.
         </StoryCallout>
@@ -283,7 +292,7 @@ export function MariageContent() {
           items={[
             {
               title: "Il aidait à la maison",
-              description: "Interrogée sur ce qu'il faisait chez lui, Aïcha répondit : « Il était au service de sa famille » (Al-Bukhârî). Il recousait ses vêtements et réparait ses sandales.",
+              description: "Interrogée sur ce qu'il faisait chez lui, Aïcha répondit : « Il était au service de sa famille » (Al-Bukhârî). Elle précisa aussi qu'il recousait ses vêtements et réparait ses sandales (Ahmad).",
             },
             {
               title: "Il jouait avec son épouse",

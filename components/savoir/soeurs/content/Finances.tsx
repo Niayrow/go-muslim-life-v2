@@ -156,8 +156,8 @@ export function FinancesContent() {
               description: "Ce que vous possédiez avant ou pendant le mariage vous appartient.",
             },
             {
-              title: "Votre mahr aussi",
-              description: "Y compris la partie différée, qui devient exigible.",
+              title: "Votre mahr, selon le cas",
+              description: "Si le mari divorce, il vous reste, y compris la partie différée qui devient exigible. En cas de khul' (séparation demandée par l'épouse), il est en général rendu au mari.",
             },
             {
               title: "Un don de séparation",

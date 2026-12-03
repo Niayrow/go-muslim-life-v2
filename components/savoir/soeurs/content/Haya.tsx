@@ -58,7 +58,8 @@ export function HayaContent() {
           Dans la sourate An-Nûr, Allah s&apos;adresse{" "}
           <span className="font-bold text-brand-warm">d&apos;abord aux hommes</span>{" "}
           (24:30) : baisser le regard et préserver leur chasteté. Puis aux
-          femmes (24:31), avec les mêmes mots.
+          femmes (24:31), en commençant par
+          les mêmes ordres.
         </p>
         <StoryCallout variant="tip" title="À retenir">
           La pudeur est une responsabilité partagée. Elle n&apos;est pas un
@@ -77,13 +78,14 @@ export function HayaContent() {
           de nous avoir abreuvé le troupeau.” »
         </StoryCallout>
         <p>
-          Sa pudeur ne l&apos;a pas empêchée de parler clairement. C&apos;est
-          même elle qui conseilla ensuite à son père d&apos;engager Moïse :
+          Sa pudeur ne l&apos;a pas empêchée de parler clairement. Et c&apos;est
+          l&apos;une des deux sœurs qui conseilla ensuite à son père d&apos;engager Moïse :
           « Le meilleur à engager, c&apos;est celui qui est fort et digne de
           confiance » (28:26).
         </p>
         <StoryCallout variant="tip" title="À retenir">
-          Le Coran honore sa démarche ET sa parole : la pudeur va de pair avec
+          Le Coran honore la pudeur de leur démarche ET
+          la sagesse de leur parole : la pudeur va de pair avec
           l&apos;assurance et le bon jugement.
         </StoryCallout>
       </StoryScene>
@@ -92,8 +94,8 @@ export function HayaContent() {
         <StoryCallout variant="quote" attribution="Rapporté par At-Tirmidhî">
           « Ayez envers Allah la pudeur qu&apos;Il mérite. […] Elle consiste à
           préserver la tête et ce qu&apos;elle contient, le ventre et ce
-          qu&apos;il renferme, et à se souvenir de la mort et de
-          l&apos;épreuve. »
+          qu&apos;il renferme, et à se souvenir de la mort et de ce que devient
+          le corps dans la tombe. »
         </StoryCallout>
         <StoryList
           items={[

@@ -62,7 +62,8 @@ export function IntroContent() {
       <StoryScene scene={3} title="Allah a entendu une femme">
         <p>
           Khawla bint Tha&apos;laba vint se plaindre au Prophète (ﷺ) de
-          l&apos;injustice que lui faisait son mari. Elle insista, plaida sa
+          son mari, qui avait prononcé contre elle le <em>zihâr</em>, une formule
+          de l&apos;époque qui la privait de son mariage sans la libérer. Elle insista, plaida sa
           cause, puis se tourna vers Allah. Une sourate entière commence par
           sa voix :
         </p>
@@ -73,9 +74,9 @@ export function IntroContent() {
         </StoryCallout>
         <p>
           Aïcha (رضي الله عنها) dira : « Gloire à Celui dont l&apos;ouïe
-          embrasse toutes les voix ! Elle parlait dans un coin de la pièce et
-          je n&apos;entendais pas tout, et Allah l&apos;a entendue au-dessus
-          des sept cieux » (rapporté par Al-Bukhârî, en commentaire, et Ibn
+          embrasse toutes les voix ! J&apos;entendais Khawla, et une partie de
+          ses paroles m&apos;échappait » — Allah, Lui, l&apos;a entendue tout
+          entière (rapporté par Al-Bukhârî, en commentaire, et Ibn
           Mâjah).
         </p>
         <StoryCallout variant="tip" title="À retenir">

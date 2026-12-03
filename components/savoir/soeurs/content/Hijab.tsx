@@ -35,6 +35,12 @@ export function HijabContent() {
           croyants de ramener sur elles leurs grands voiles : elles en seront
           plus vite reconnues et éviteront d&apos;être offensées. »
         </StoryCallout>
+        <StoryCallout variant="note" title="Une obligation">
+          Se couvrir devant les hommes étrangers est une obligation sur
+          laquelle les savants des quatre écoles sont unanimes. Ce qui varie
+          entre eux, ce sont certains détails (le visage, les mains), pas le
+          principe.
+        </StoryCallout>
         <p>
           Ces deux versets ne donnent pas seulement un ordre : ils en donnent
           aussi les raisons. Les voici, une par une.
@@ -63,7 +69,10 @@ export function HijabContent() {
       <StoryScene scene={3} title="Raison 2 : être reconnue">
         <p>
           « Elles en seront plus vite reconnues » : le hijab dit, sans un mot,
-          qui vous êtes. Il affiche votre foi là où vous passez.
+          qui vous êtes. Les commentateurs du Coran
+          l&apos;expliquent ainsi : reconnues comme des femmes dignes et
+          chastes, que l&apos;on n&apos;importune pas. Il affiche aussi votre
+          foi là où vous passez.
         </p>
         <StoryList
           items={[
@@ -171,6 +180,14 @@ export function HijabContent() {
               title: "Ne pas attirer les regards",
               description: "Le but est la discrétion, pas l'ostentation.",
             },
+            {
+              title: "Ne pas être parfumée",
+              description: "Le Prophète (ﷺ) a mis en garde la femme qui se parfume pour que des hommes étrangers sentent son parfum (Abû Dâwûd, At-Tirmidhî, An-Nasâ'î).",
+            },
+            {
+              title: "Ne pas imiter la tenue des hommes",
+              description: "Le Prophète (ﷺ) a maudit les femmes qui imitent les hommes, et les hommes qui imitent les femmes (Al-Bukhârî).",
+            },
           ]}
         />
         <StoryCallout variant="note" title="Le niqab">
@@ -185,7 +202,7 @@ export function HijabContent() {
           items={[
             {
               title: "Pas une soumission aux hommes",
-              description: "C'est un ordre d'Allah, adressé à la croyante elle-même. Un hijab imposé par la force perd son sens d'adoration.",
+              description: "C'est un ordre d'Allah, adressé à la croyante elle-même. Porté seulement par contrainte, sans conviction, il perd son sens d'adoration : il se transmet avec douceur et pédagogie.",
             },
             {
               title: "Pas un frein à la réussite",
@@ -193,7 +210,7 @@ export function HijabContent() {
             },
             {
               title: "Pas la mesure de toute la foi",
-              description: "Il ne fait pas de celle qui le porte une meilleure personne que celle qui ne le porte pas encore. Le jugement appartient à Allah.",
+              description: "Le porter est une obéissance, mais la foi se mesure aussi au cœur, à la prière et au caractère. Personne n'a à juger une sœur qui ne le porte pas encore : le jugement appartient à Allah.",
             },
           ]}
         />
@@ -202,7 +219,9 @@ export function HijabContent() {
       <StoryScene scene={10} title="Si vous n'êtes pas encore prête">
         <p>
           Beaucoup de sœurs vivent le hijab comme un chemin, avec ses doutes,
-          ses peurs et ses victoires. Ce chemin compte devant Allah.
+          ses peurs et ses victoires. Le hijab reste
+          une obligation, et chaque pas vers lui compte devant Allah : Il aime
+          celles qui s&apos;efforcent et reviennent vers Lui.
         </p>
         <StoryList
           items={[
