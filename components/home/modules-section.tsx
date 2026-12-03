@@ -9,6 +9,7 @@ import {
   Coins,
   Crown,
   Droplets,
+  Flower2,
   Footprints,
   Moon,
   type LucideIcon,
@@ -87,6 +88,18 @@ const MODULES: {
     accent: "#78d6a3",
     accentRgb: "120, 214, 163",
   },
+  {
+    n: "06",
+    title: "Espace Sœurs",
+    description:
+      "Pudeur, hijab, mariage, héritage… Les droits et l’honneur que l’Islam accorde à la femme.",
+    href: "/savoir/soeurs",
+    icon: Flower2,
+    chapters: 7,
+    label: "Pour les sœurs",
+    accent: "#f2a7c3",
+    accentRgb: "242, 167, 195",
+  },
 ];
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -138,7 +151,7 @@ export function ModulesLayer({ active = true }: ModulesLayerProps) {
         </p>
       </motion.div>
 
-      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-6 lg:gap-5">
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-5">
         {MODULES.map((mod, index) => {
           const Icon = mod.icon;
           const moduleStyle = {
@@ -151,12 +164,7 @@ export function ModulesLayer({ active = true }: ModulesLayerProps) {
           return (
             <motion.li
               key={mod.n}
-              className={cn(
-                "min-w-0",
-                "lg:col-span-2",
-                index === 4 && "sm:col-span-2",
-                index >= 3 && "lg:col-span-3"
-              )}
+              className="min-w-0"
               initial={{ opacity: 0, y: 28, scale: 0.96 }}
               animate={
                 active
