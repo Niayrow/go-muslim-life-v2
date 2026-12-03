@@ -24,10 +24,27 @@ export function SiteFooter() {
   // Espace Sœurs : footer dans la même palette prune/rose que la section.
   const sistersTheme = isSoeursPath(pathname);
 
+  // Espace Sœurs : footer réduit à une fine ligne, pour laisser toute la place à la lecture.
+  if (sistersTheme) {
+    return (
+      <footer className="theme-sisters mt-auto w-full border-t border-brand-line/20 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-4">
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-2 px-5 text-center text-[11px] text-brand-steel-500 sm:flex-row sm:justify-between sm:text-left md:px-8 lg:px-10">
+          <p>© {year} GoMuslimLife · Contenu éducatif</p>
+          <nav aria-label="Informations légales" className="flex flex-wrap justify-center gap-x-4 gap-y-1">
+            {LEGAL.slice(1).map(({ href, label }) => (
+              <Link key={href} href={href} className="transition-colors hover:text-brand-warm">
+                {label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </footer>
+    );
+  }
+
   return (
     <footer
       className={cn(
-        sistersTheme && "theme-sisters",
         "mt-auto w-full border-t border-brand-line/25 bg-brand-night/80",
         "pb-[calc(1rem+env(safe-area-inset-bottom))] pt-8 md:pb-8 md:pt-10"
       )}

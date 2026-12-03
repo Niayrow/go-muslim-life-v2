@@ -22,7 +22,7 @@ export function AmbientStars() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden contain-paint"
+      className="ambient-stars pointer-events-none fixed inset-0 z-0 overflow-hidden contain-paint"
     >
       {STARS.map((star, i) => (
         <span

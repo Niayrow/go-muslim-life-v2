@@ -1665,3 +1665,13 @@ html.has-sticky-prayer {
     padding-bottom: 0;
   }
 }
+
+/* Espace Sœurs : étoiles presque effacées et immobiles, pour ne pas gêner la lecture. */
+body:has(.theme-sisters-bg) .ambient-stars {
+  opacity: 0.18;
+}
+body:has(.theme-sisters-bg) .ambient-star {
+  animation: none;
+  box-shadow: none;
+  transform: scale(0.75);
+}
