@@ -491,7 +491,9 @@ function MobilePageShell({
           "flex h-full w-full justify-center",
           pinTop ? "max-w-6xl items-start" : "max-w-6xl items-center",
           scrollable &&
-            "overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            // Le pager dépasse sous le dock : marge basse dans la zone de
+            // défilement pour que la dernière carte passe au-dessus.
+            "overflow-y-auto overscroll-contain pb-[calc(7.5rem+env(safe-area-inset-bottom))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         )}
       >
         {children}
