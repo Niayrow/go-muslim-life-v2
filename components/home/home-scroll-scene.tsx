@@ -94,23 +94,16 @@ const PARALLAX = {
 function HeroScrollHint({
   onClick,
   className,
-  lite = false,
 }: {
   onClick?: () => void;
   className?: string;
-  lite?: boolean;
 }) {
-  const reduceMotion = useReducedMotion();
-  const staticHint = Boolean(reduceMotion || lite);
-
+  // Animations en CSS (compositeur) : aucune boucle JS/rAF en continu.
   return (
-    <motion.button
+    <button
       type="button"
       aria-label="Défiler vers le bas"
       onClick={onClick}
-      initial={staticHint ? false : { opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: staticHint ? 0 : 0.9, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
         "group relative flex flex-col items-center gap-2.5 outline-none",
         className
@@ -122,22 +115,9 @@ function HeroScrollHint({
 
       {/* Souris élégante */}
       <span className="relative flex h-9 w-6 items-start justify-center rounded-full border border-brand-gold-400/45 bg-brand-panel/30 shadow-[0_0_24px_rgba(206,166,135,0.18)]">
-        <motion.span
+        <span
           aria-hidden
-          className="mt-1.5 h-1.5 w-1 rounded-full bg-brand-warm"
-          animate={
-            staticHint
-              ? undefined
-              : {
-                  y: [0, 8, 0],
-                  opacity: [1, 0.35, 1],
-                }
-          }
-          transition={{
-            duration: 1.7,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
+          className="hero-hint-wheel mt-1.5 h-1.5 w-1 rounded-full bg-brand-warm"
         />
         <span
           aria-hidden
@@ -148,28 +128,20 @@ function HeroScrollHint({
       {/* Chevrons cascade */}
       <span className="relative flex h-6 w-5 flex-col items-center">
         {[0, 1].map((i) => (
-          <motion.span
+          <span
             key={i}
             aria-hidden
-            className="absolute top-0 left-1/2 -ml-[4px] h-2 w-2 rotate-45 border-r border-b border-brand-gold-400/70"
-            animate={
-              staticHint
-                ? { y: i * 5, opacity: 0.7 }
-                : {
-                    y: [0, 8],
-                    opacity: [0.15, 0.95, 0.15],
-                  }
+            className="hero-hint-chevron absolute top-0 left-1/2 -ml-[4px] h-2 w-2 border-r border-b border-brand-gold-400/70"
+            style={
+              {
+                animationDelay: `${i * 0.22}s`,
+                "--chevron-rest": `${i * 5}px`,
+              } as React.CSSProperties
             }
-            transition={{
-              duration: 1.55,
-              repeat: staticHint ? 0 : Infinity,
-              ease: "easeInOut",
-              delay: i * 0.22,
-            }}
           />
         ))}
       </span>
-    </motion.button>
+    </button>
   );
 }
 
@@ -177,14 +149,17 @@ function HeroLayer({
   offset = 0,
   active = true,
   plain = false,
+  cssReveal = false,
 }: {
   offset?: number;
   active?: boolean;
   plain?: boolean;
+  /** Apparition en keyframes CSS : démarre dès le premier paint, sans JS. */
+  cssReveal?: boolean;
 }) {
   return (
     <div className="flex max-w-4xl flex-col items-center gap-4 text-center sm:gap-5 md:gap-7">
-      <ParallaxReveal plain={plain} offset={offset} depth={0.45} active={active} index={0}>
+      <ParallaxReveal plain={plain} cssReveal={cssReveal} offset={offset} depth={0.45} active={active} index={0}>
         <p
           className="hero-bismillah-gradient font-arabic text-2xl leading-normal sm:text-[1.75rem] md:text-3xl lg:text-[2rem]"
           dir="rtl"
@@ -193,23 +168,23 @@ function HeroLayer({
         </p>
       </ParallaxReveal>
 
-      <ParallaxReveal plain={plain} offset={offset} depth={0.7} active={active} index={1}>
+      <ParallaxReveal plain={plain} cssReveal={cssReveal} offset={offset} depth={0.7} active={active} index={1}>
         <div className="h-px w-16 bg-gradient-to-r from-transparent via-brand-gold-400/60 to-transparent md:w-24" />
       </ParallaxReveal>
 
-      <ParallaxReveal plain={plain} offset={offset} depth={1} active={active} index={2}>
+      <ParallaxReveal plain={plain} cssReveal={cssReveal} offset={offset} depth={1} active={active} index={2}>
         <h1 className="hero-title-gradient text-5xl font-extrabold tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">
           GoMuslimLife
         </h1>
       </ParallaxReveal>
 
-      <ParallaxReveal plain={plain} offset={offset} depth={1.25} active={active} index={3}>
+      <ParallaxReveal plain={plain} cssReveal={cssReveal} offset={offset} depth={1.25} active={active} index={3}>
         <h2 className="max-w-2xl text-xl font-bold tracking-tight text-brand-pearl/90 sm:text-2xl md:text-3xl">
           Apprenez et Apaisez votre Cœur.
         </h2>
       </ParallaxReveal>
 
-      <ParallaxReveal plain={plain} offset={offset} depth={1.45} active={active} index={4}>
+      <ParallaxReveal plain={plain} cssReveal={cssReveal} offset={offset} depth={1.45} active={active} index={4}>
         <p className="max-w-xl text-base text-brand-mist sm:text-lg md:text-xl">
           Découvrez la vie des{" "}
           <span className="hero-word-halo font-semibold text-brand-warm">
@@ -221,6 +196,7 @@ function HeroLayer({
 
       <ParallaxReveal
         plain={plain}
+        cssReveal={cssReveal}
         offset={offset}
         depth={1.55}
         active={active}
@@ -230,7 +206,7 @@ function HeroLayer({
         <HomeSearchBar />
       </ParallaxReveal>
 
-      <ParallaxReveal plain={plain} offset={offset} depth={1.7} active={active} index={6}>
+      <ParallaxReveal plain={plain} cssReveal={cssReveal} offset={offset} depth={1.7} active={active} index={6}>
         <SawraHeroCta />
       </ParallaxReveal>
     </div>
@@ -254,6 +230,7 @@ function ParallaxReveal({
   children,
   className,
   plain = false,
+  cssReveal = false,
 }: {
   offset: number;
   depth: number;
@@ -262,9 +239,23 @@ function ParallaxReveal({
   children: React.ReactNode;
   className?: string;
   plain?: boolean;
+  cssReveal?: boolean;
 }) {
   if (plain) {
     return <div className={className}>{children}</div>;
+  }
+
+  if (cssReveal) {
+    // Classe retirée quand la page est masquée puis remise : l’animation
+    // rejoue à chaque retour, entièrement sur le compositeur.
+    return (
+      <div
+        className={cn(active ? "home-hero-reveal" : "opacity-0", className)}
+        style={active ? { animationDelay: `${0.12 + index * 0.08}s` } : undefined}
+      >
+        {children}
+      </div>
+    );
   }
 
   const parallaxY = offset * PARALLAX.content * depth;
@@ -424,7 +415,7 @@ function MobileHomeFlow() {
       >
         {() => (
           <>
-            <HeroLayer />
+            <HeroLayer plain />
             <HeroScrollHint
               onClick={() =>
                 prayerRef.current?.scrollIntoView({
@@ -601,12 +592,13 @@ function MobileSnapPager() {
       {visited.has(0) ? (
         <MobilePageShell active={page === 0}>
           <div className="flex flex-col items-center justify-center gap-5">
-            <HeroLayer active={page === 0} />
+            <HeroLayer active={page === 0} cssReveal />
             <ParallaxReveal
               offset={0}
               depth={1.9}
               active={page === 0}
               index={7}
+              cssReveal
             >
               <HeroScrollHint onClick={() => goToPage(1)} />
             </ParallaxReveal>

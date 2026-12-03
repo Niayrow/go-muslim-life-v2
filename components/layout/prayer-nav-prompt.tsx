@@ -23,7 +23,8 @@ export function PrayerNavPrompt() {
     if (pathname.startsWith("/settings")) return;
     if (!shouldOfferPrayerNavPrompt()) return;
 
-    const timer = window.setTimeout(() => setOpen(true), 800);
+    // Après la cascade d’apparition du hero, pour ne pas la concurrencer.
+    const timer = window.setTimeout(() => setOpen(true), 2200);
     return () => window.clearTimeout(timer);
   }, [hydrated, isMobile, pathname]);
 
@@ -46,8 +47,8 @@ export function PrayerNavPrompt() {
         aria-modal="false"
         aria-labelledby="prayer-nav-prompt-title"
         className={cn(
-          "pointer-events-auto relative mx-auto max-w-md rounded-[1.5rem] border border-brand-gold-400/30",
-          "bg-brand-panel-strong/95 px-4 py-3.5 shadow-[0_18px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+          "home-reveal pointer-events-auto relative mx-auto max-w-md rounded-[1.5rem] border border-brand-gold-400/30",
+          "bg-brand-panel-strong/95 px-4 py-3.5 shadow-[0_18px_40px_rgba(0,0,0,0.45)]"
         )}
       >
         <span

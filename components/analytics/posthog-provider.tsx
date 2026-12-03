@@ -2,7 +2,10 @@
 
 import { useEffect } from "react";
 
-const INIT_DELAY_MS = 2000;
+/** Délai minimal avant init (session replay = snapshot DOM coûteux). */
+const INIT_DELAY_MS = 3500;
+/** Ensuite on attend un moment où le thread principal est libre. */
+const IDLE_TIMEOUT_MS = 4000;
 
 /** Identifiants du projet PostHog GoMuslimLife v1 (US). */
 const POSTHOG_KEY =
@@ -17,7 +20,9 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    const timer = window.setTimeout(() => {
+    let idleId: number | undefined;
+
+    const init = () => {
       void import("posthog-js").then(({ default: posthog }) => {
         const loaded = (posthog as { __loaded?: boolean }).__loaded;
         if (loaded) {
@@ -38,9 +43,22 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
           },
         });
       });
+    };
+
+    const timer = window.setTimeout(() => {
+      if (typeof window.requestIdleCallback === "function") {
+        idleId = window.requestIdleCallback(init, { timeout: IDLE_TIMEOUT_MS });
+      } else {
+        init();
+      }
     }, INIT_DELAY_MS);
 
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.clearTimeout(timer);
+      if (idleId !== undefined && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+    };
   }, []);
 
   return <>{children}</>;
