@@ -1595,6 +1595,35 @@ html.has-sticky-prayer {
   --color-brand-gold-300: #efbfd2;
   --color-brand-gold-400: #e7a3bf;
   --color-brand-gold-500: #cf84a3;
+  /* Fonds, panneaux et gris passent du bleu nuit à un prune nuit, pour que
+     le rose ne jure plus avec le fond du site. */
+  --color-brand-night: #120c15;
+  --color-brand-night-soft: #18111c;
+  --color-brand-panel: #1f1624;
+  --color-brand-panel-strong: #261b2d;
+  --color-brand-panel-elevated: #2e2237;
+  --color-brand-line: #4b3a56;
+  --color-brand-line-strong: #604b6d;
+  --color-brand-mist: #ab9bb0;
+  --color-brand-soft: #c8b9cc;
+  --color-brand-steel-300: #b09aa8;
+  --color-brand-steel-400: #998393;
+  --color-brand-steel-500: #806b7a;
+}
+
+/* Fond plein écran propre aux pages des Sœurs. Pas de contexte d'empilement
+   sur le conteneur : le calque (z-index -1) se place juste au-dessus du fond
+   du site, sous les étoiles, le contenu, le footer et la navbar. */
+.theme-sisters-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 45% at 85% 0%, rgba(231, 163, 191, 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 70% 40% at 0% 100%, rgba(150, 86, 128, 0.16) 0%, transparent 72%),
+    linear-gradient(180deg, #170f1b 0%, #130d18 50%, #100c15 100%);
 }
 
 .theme-sisters .brand-button-primary {

@@ -20,10 +20,13 @@ export function SiteFooter() {
   if (pathname === "/") return null;
 
   const year = new Date().getFullYear();
+  // Espace Sœurs : footer dans la même palette prune/rose que la section.
+  const sistersTheme = pathname.startsWith("/savoir/soeurs");
 
   return (
     <footer
       className={cn(
+        sistersTheme && "theme-sisters",
         "mt-auto w-full border-t border-brand-line/25 bg-brand-night/80",
         "pb-[calc(1rem+env(safe-area-inset-bottom))] pt-8 md:pb-8 md:pt-10"
       )}

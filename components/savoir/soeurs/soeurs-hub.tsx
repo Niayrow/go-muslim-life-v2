@@ -83,7 +83,7 @@ export function SoeursHub() {
   return (
     <main
       style={accentVars}
-      className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-8 px-4 pt-4 pb-10 sm:px-6 md:gap-12 md:px-8 md:py-10"
+      className="theme-sisters theme-sisters-bg mx-auto flex w-full max-w-4xl flex-1 flex-col gap-8 px-4 pt-4 pb-10 sm:px-6 md:gap-12 md:px-8 md:py-10"
     >
       <Link
         href="/savoir"
@@ -98,7 +98,7 @@ export function SoeursHub() {
         className="home-reveal relative overflow-hidden rounded-[1.75rem] border px-5 pt-8 pb-6 text-center sm:px-8 md:rounded-[2.25rem] md:px-12 md:py-12 md:text-left"
         style={{
           borderColor: `rgba(${ACCENT_RGB}, 0.28)`,
-          background: `linear-gradient(160deg, rgba(${ACCENT_RGB}, 0.16) 0%, rgba(22, 37, 56, 0.92) 45%, rgba(11, 21, 34, 0.98) 100%)`,
+          background: `linear-gradient(160deg, rgba(${ACCENT_RGB}, 0.16) 0%, rgba(38, 27, 45, 0.92) 45%, rgba(20, 13, 24, 0.98) 100%)`,
         }}
       >
         {/* Halos — statiques (aucun coût d'animation) */}
@@ -212,7 +212,7 @@ export function SoeursHub() {
               className="group relative flex items-center gap-4 overflow-hidden rounded-[1.4rem] border p-4 transition-colors md:p-5"
               style={{
                 borderColor: `rgba(${ACCENT_RGB}, 0.35)`,
-                background: `linear-gradient(120deg, rgba(${ACCENT_RGB}, 0.14) 0%, rgba(17, 29, 45, 0.9) 60%)`,
+                background: `linear-gradient(120deg, rgba(${ACCENT_RGB}, 0.14) 0%, rgba(31, 22, 36, 0.9) 60%)`,
               }}
             >
               <span
