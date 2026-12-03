@@ -37,3 +37,13 @@ export function getAdjacentSoeursChapters(id: string): {
     id
   ) as { prev: SoeursChapter | null; next: SoeursChapter | null };
 }
+
+export const SOEURS_BASE_PATH = "/savoir/soeurs";
+
+/** Vrai sur la page d'accueil et les chapitres de l'Espace Sœurs. */
+export function isSoeursPath(pathname: string): boolean {
+  return (
+    pathname === SOEURS_BASE_PATH ||
+    pathname.startsWith(`${SOEURS_BASE_PATH}/`)
+  );
+}

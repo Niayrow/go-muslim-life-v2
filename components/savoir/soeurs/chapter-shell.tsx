@@ -26,6 +26,7 @@ export function ChapterShell({
         chapter={chapter}
         prev={prev}
         next={next}
+        stickyNav
       >
         {children}
       </ModuleShell>

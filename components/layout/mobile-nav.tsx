@@ -19,6 +19,7 @@ import {
   type NavId,
 } from "@/components/layout/nav-items";
 import { useNavScrollCollapse } from "@/hooks/use-nav-scroll-collapse";
+import { isSoeursPath } from "@/lib/savoir/soeurs-chapters";
 import {
   useNavMotionIcons,
   type NavTabIcon,
@@ -352,7 +353,12 @@ function MobileNavDock({ ready, icons }: MobileNavDockProps) {
 }
 
 export function MobileNav() {
+  const pathname = usePathname();
   const { ready, icons, MotionIconConfig } = useNavMotionIcons();
+
+  // Espace Sœurs : lecture immersive, la barre « Continuer » prend la place
+  // du dock en bas de l'écran.
+  if (isSoeursPath(pathname)) return null;
 
   const dock = <MobileNavDock ready={ready} icons={icons} />;
 

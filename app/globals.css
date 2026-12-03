@@ -1658,3 +1658,10 @@ html.has-sticky-prayer {
     0 4px 18px rgba(201, 128, 159, 0.4),
     0 0 36px rgba(231, 163, 191, 0.25);
 }
+
+/* Pages sans dock mobile (Espace Sœurs) : plus de réserve sous le contenu. */
+@media (max-width: 767px) {
+  .shell-main.shell-main--no-dock {
+    padding-bottom: 0;
+  }
+}

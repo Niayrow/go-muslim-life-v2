@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { BookOpen, ExternalLink, FileText, Headphones, Shield, Sparkles } from "lucide-react";
 
 import { BrandLogo } from "@/components/layout/brand-logo";
+import { isSoeursPath } from "@/lib/savoir/soeurs-chapters";
 import { cn } from "@/lib/utils";
 
 const LEGAL = [
@@ -21,7 +22,7 @@ export function SiteFooter() {
 
   const year = new Date().getFullYear();
   // Espace Sœurs : footer dans la même palette prune/rose que la section.
-  const sistersTheme = pathname.startsWith("/savoir/soeurs");
+  const sistersTheme = isSoeursPath(pathname);
 
   return (
     <footer

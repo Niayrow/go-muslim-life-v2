@@ -28,6 +28,8 @@ type ModuleShellProps = {
   prev: SavoirChapter | null;
   next: SavoirChapter | null;
   children: React.ReactNode;
+  /** Barre Précédent / Continuer collée en bas de l'écran pendant la lecture. */
+  stickyNav?: boolean;
 };
 
 export function ModuleShell({
@@ -38,6 +40,7 @@ export function ModuleShell({
   prev,
   next,
   children,
+  stickyNav = false,
 }: ModuleShellProps) {
   const [isCelebrationOpen, setIsCelebrationOpen] = useState(false);
   const index = chapters.findIndex((c) => c.id === chapter.id);
@@ -158,8 +161,30 @@ export function ModuleShell({
 
         {children}
 
-        <footer className="flex flex-col gap-3 border-t border-brand-line/30 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          {prev ? (
+        <footer
+          className={cn(
+            stickyNav
+              ? "sticky bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-2 rounded-[1.4rem] border border-brand-line/40 bg-brand-panel-strong/90 p-2 shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md md:bottom-6"
+              : "flex flex-col gap-3 border-t border-brand-line/30 pt-8 sm:flex-row sm:items-center sm:justify-between"
+          )}
+        >
+          {stickyNav ? (
+            prev ? (
+              <Button
+                asChild
+                variant="secondary"
+                size="icon"
+                className="size-12 shrink-0 rounded-2xl"
+              >
+                <Link
+                  href={`${basePath}/${prev.id}`}
+                  aria-label={`Chapitre précédent : ${prev.short}`}
+                >
+                  <ArrowLeft className="size-5" />
+                </Link>
+              </Button>
+            ) : null
+          ) : prev ? (
             <Button asChild variant="secondary">
               <Link href={`${basePath}/${prev.id}`}>
                 <ArrowLeft className="size-4" />
@@ -171,7 +196,10 @@ export function ModuleShell({
           )}
 
           {next ? (
-            <Button asChild>
+            <Button
+              asChild
+              className={cn(stickyNav && "h-12 flex-1 rounded-2xl text-[0.95rem]")}
+            >
               <Link href={`${basePath}/${next.id}`}>
                 Continuer · {next.short}
                 <ArrowRight className="size-4" />
@@ -184,7 +212,10 @@ export function ModuleShell({
                 fireCelebrationConfetti();
                 setIsCelebrationOpen(true);
               }}
-              className="btn-bronze-shine shadow-lg"
+              className={cn(
+                "btn-bronze-shine shadow-lg",
+                stickyNav && "h-12 flex-1 rounded-2xl text-[0.95rem]"
+              )}
             >
               Terminer le parcours
               <Sparkles className="size-4 animate-pulse" />
