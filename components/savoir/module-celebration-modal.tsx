@@ -62,7 +62,12 @@ export function ModuleCelebrationModal({
     DEFAULT_CELEBRATION_MESSAGE;
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md overflow-hidden border border-brand-gold-400/35 bg-gradient-to-b from-brand-panel-strong via-brand-panel to-brand-night p-0 shadow-2xl sm:max-w-lg">
+      <DialogContent
+        className={cn(
+          basePath === "/savoir/soeurs" && "theme-sisters",
+          "max-w-md overflow-hidden border border-brand-gold-400/35 bg-gradient-to-b from-brand-panel-strong via-brand-panel to-brand-night p-0 shadow-2xl sm:max-w-lg"
+        )}
+      >
         {/* Glow ambient background inside modal */}
         <div
           aria-hidden

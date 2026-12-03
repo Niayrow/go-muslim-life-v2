@@ -1586,3 +1586,46 @@ html.has-sticky-prayer {
     transform: translate(-50%, calc(var(--bubble-rise) * -1));
   }
 }
+
+/* ——— Espace Sœurs : même structure que les autres modules, accent rosé ———
+   Les utilitaires Tailwind lisent les variables de la palette : les redéfinir
+   ici suffit à teinter tout le chapitre (titres, citations, frise, bouton…). */
+.theme-sisters {
+  --color-brand-warm: #f7cfdd;
+  --color-brand-gold-300: #efbfd2;
+  --color-brand-gold-400: #e7a3bf;
+  --color-brand-gold-500: #cf84a3;
+}
+
+.theme-sisters .brand-button-primary {
+  background: linear-gradient(135deg, #f9d6e3 0%, #e7a3bf 100%);
+  color: #2a1220;
+  box-shadow: 0 2px 10px rgba(231, 163, 191, 0.38);
+}
+
+.theme-sisters .brand-button-primary:hover {
+  background: linear-gradient(135deg, #fbdfe9 0%, #efbfd2 100%);
+  box-shadow: 0 3px 12px rgba(231, 163, 191, 0.45);
+}
+
+.theme-sisters .btn-bronze-shine {
+  color: #2a1220;
+  background-image: linear-gradient(
+    90deg,
+    #fbe1ea 0%,
+    #f2bcd0 15%,
+    #e39ab7 30%,
+    #c9809f 42%,
+    #f2bcd0 50%,
+    #fbe1ea 58%,
+    #e39ab7 72%,
+    #c9809f 86%,
+    #fbe1ea 100%
+  );
+  border-color: rgba(251, 225, 234, 0.55);
+  box-shadow:
+    0 1px 0 rgba(255, 236, 244, 0.55) inset,
+    0 -1px 0 rgba(90, 30, 55, 0.25) inset,
+    0 4px 18px rgba(201, 128, 159, 0.4),
+    0 0 36px rgba(231, 163, 191, 0.25);
+}
